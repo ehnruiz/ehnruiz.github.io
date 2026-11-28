@@ -3,6 +3,7 @@
 //   node scripts/make-card.mjs assets/cards/<slug>.png "Essay title"             # essay card: title, name beneath
 //   node scripts/make-card.mjs assets/cards/<slug>.png "Essay title" scripts/brand/xray-mark-navy-1024.png
 //                                                                                # ... with a mark above the title
+//   node scripts/make-card.mjs assets/cards/<slug>.png scripts/card-stream.html  # a card with its own page, as it is
 // Social networks cache a card by URL for about a week, so a redesigned card needs a new file name.
 // Needs Playwright with Chromium. On this machine it is installed in ~/projects/microsite-xray, so run with
 //   NODE_PATH=$HOME/projects/microsite-xray/node_modules node scripts/make-card.mjs ...
@@ -16,8 +17,9 @@ const [out, title, mark] = process.argv.slice(2);
 if (!out) { console.error('usage: make-card.mjs <out.png> [essay title]'); process.exit(2); }
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(path.resolve('scripts/card.html')).href);
-await page.evaluate(({ title, mark }) => {
+const own = title && title.endsWith('.html');
+await page.goto(pathToFileURL(path.resolve(own ? title : 'scripts/card.html')).href);
+if (!own) await page.evaluate(({ title, mark }) => {
   document.getElementById('name').textContent = 'Emmanuel Ruiz';
   if (mark) document.getElementById('mark').src = mark;
   document.getElementById('cta').textContent = title ? 'Read the essay → mister99.dev' : 'Read the essays → mister99.dev';

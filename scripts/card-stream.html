@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Link-preview card for "The Stream of Consciousness": the essay's grid of the week with its headline number.
+     Same data and colors as the clip in scripts/clips/stream. Render with
+       node scripts/make-card.mjs assets/cards/<name>.png scripts/card-stream.html */
+  @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; src: url("clips/stream/assets/fonts/newsreader-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400 500; src: url("clips/stream/assets/fonts/newsreader-italic-latin.woff2") format("woff2"); }
+  :root { --ground: #f0eee6; --ink: #1f1e1d; --muted: #6b6760; --cell: #e4e0d5; --stream: #1d5c86; }
+  html, body { margin: 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Newsreader", "Times New Roman", serif; font-optical-sizing: auto; }
+  h1 { position: absolute; left: 64px; top: 36px; margin: 0; font-size: 50px; line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+  h1 em { font-style: normal; color: var(--stream); }
+  #week { position: absolute; left: 64px; top: 164px; width: 1072px; height: 380px; }
+  #grid { position: absolute; left: 76px; top: 0; }
+  .cell { position: absolute; width: 37px; height: 44px; border-radius: 4px; background: var(--cell); }
+  .cell i { position: absolute; inset: 0; border-radius: 4px; background: var(--stream); }
+  .day { position: absolute; left: 0; height: 44px; line-height: 44px; font-size: 22px; color: var(--muted); }
+  .hour { position: absolute; top: 346px; font-size: 20px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  #frame { position: absolute; border: 2.5px solid var(--ink); border-radius: 7px; }
+  #frame-label { position: absolute; top: -34px; font-size: 22px; font-style: italic; white-space: nowrap; }
+  #foot { position: absolute; left: 64px; right: 64px; top: 560px; display: flex; justify-content: space-between; align-items: baseline; }
+  #source { font-size: 22px; color: var(--muted); }
+  #sign { font-size: 26px; font-weight: 500; }
+  #sign i { font-style: italic; font-weight: 400; }
+</style>
+</head>
+<body>
+<h1><em>163 of 168</em> hours of the week hold a commit.</h1>
+<div id="week">
+  <div id="grid"></div>
+  <div id="frame"></div>
+  <div id="frame-label">8 to 5</div>
+</div>
+<div id="foot">
+  <div id="source">My commits by hour of the week, Sep 11 to Nov 22, 2026</div>
+  <div id="sign"><i>The Stream of Consciousness</i> &nbsp;·&nbsp; mister99.dev</div>
+</div>
+<script>
+  // Rows are Monday to Sunday, columns are hours 0 to 23 (US Eastern), values are commit counts.
+  // Copied from scripts/clips/stream/index.html; keep the two in step.
+  const DATA = [[2, 3, 0, 1, 7, 11, 34, 50, 37, 28, 45, 26, 23, 8, 21, 12, 12, 17, 51, 42, 65, 32, 16, 9], [3, 0, 16, 23, 18, 21, 14, 19, 25, 36, 63, 18, 30, 37, 19, 18, 4, 39, 32, 31, 45, 36, 4, 5], [16, 10, 3, 3, 4, 52, 28, 44, 55, 32, 20, 21, 20, 30, 31, 29, 27, 25, 47, 74, 15, 13, 20, 9], [27, 11, 21, 0, 21, 10, 18, 31, 21, 31, 9, 11, 68, 50, 52, 25, 38, 22, 8, 18, 20, 18, 20, 13], [10, 3, 2, 5, 26, 37, 60, 51, 55, 38, 48, 35, 81, 45, 45, 110, 30, 27, 39, 38, 27, 16, 32, 21], [8, 6, 0, 0, 34, 41, 40, 31, 33, 48, 56, 74, 74, 31, 75, 82, 29, 63, 48, 60, 63, 66, 42, 39], [16, 4, 3, 2, 20, 58, 19, 42, 20, 12, 68, 43, 25, 37, 42, 81, 35, 39, 31, 26, 45, 30, 15, 7]];
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const HOURS = [[0, "midnight"], [6, "6 am"], [12, "noon"], [18, "6 pm"]];
+  const LEFT = 76, STEP_X = 41, STEP_Y = 49;
+  const week = document.getElementById("week");
+  const grid = document.getElementById("grid");
+  const max = Math.max(1, ...DATA.flat());
+  for (let d = 0; d < 7; d++) {
+    const label = document.createElement("div");
+    label.className = "day";
+    label.style.top = d * STEP_Y + "px";
+    label.textContent = DAYS[d];
+    week.appendChild(label);
+    for (let h = 0; h < 24; h++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.style.left = h * STEP_X + "px";
+      cell.style.top = d * STEP_Y + "px";
+      const count = DATA[d][h];
+      if (count) {
+        const flow = document.createElement("i");
+        flow.style.opacity = 0.16 + 0.84 * Math.sqrt(count / max);
+        cell.appendChild(flow);
+      }
+      grid.appendChild(cell);
+    }
+  }
+  for (const [h, text] of HOURS) {
+    const label = document.createElement("div");
+    label.className = "hour";
+    label.style.left = LEFT + h * STEP_X + (h ? 0 : 30) + "px";
+    label.textContent = text;
+    week.appendChild(label);
+  }
+  // The outline around Monday to Friday, 8:00 to 16:59.
+  const frame = document.getElementById("frame");
+  frame.style.left = LEFT + 8 * STEP_X - 5 + "px";
+  frame.style.top = "-5px";
+  frame.style.width = 9 * STEP_X + 1 + "px";
+  frame.style.height = 5 * STEP_Y + "px";
+  document.getElementById("frame-label").style.left = LEFT + 8 * STEP_X - 5 + "px";
+</script>
+</body>
+</html>
