@@ -4,7 +4,7 @@ subtitle: My work stopped being a block of hours and started running through the
 description: "4,943 commits in 73 days, 69% of them outside Monday to Friday, 8 to 5. With AI agents, work is becoming a stream instead of a shift. What that changes, and the rules that keep it from turning into a 24-hour job."
 seo_title: "AI Agents and the End of the 8-to-5 Workday: Work as a Stream"
 kind: essay
-image: /assets/cards/the-stream-of-consciousness.png
+image: /assets/cards/the-stream-of-consciousness-grid.png
 ---
 
 <p class="lede">For about a hundred years, work has had a shape. In 1926 Ford put its factories on a five-day, forty-hour week, and the Fair Labor Standards Act of 1938 wrote a version of that into American law. Since then a job has meant a block of hours, on set days, between two times on the clock. I have worked inside that block for my whole career. Since September 11, my work has not fit in it. I run AI agents, scheduled jobs and review loops across several products, and the work on those products goes on through the night and the weekend, whether or not I am at a desk. I have started calling this a stream. William James chose the same word in 1890 for the way thought moves: "It is nothing jointed; it flows." I think the word describes where knowledge work is going, and that most of us will work this way within a few years. The idea will frighten people, for good reasons. This essay is about what the stream is, what it has done to my own hours, and the rules that have to hold for it to be good for the people who work in it.</p>
@@ -90,7 +90,7 @@ And we will need a new agreement about time. The forty-hour week did not arrive 
 
 ## What can you reuse?
 
-- **Plot your own week.** Take your commits, tickets or messages and put them on seven days by twenty-four hours. Then ask which squares had you in them and which ones should have.
+- **Plot your own week.** Take your commits, tickets or messages and put them on seven days by twenty-four hours. Then ask which squares had you in them and which ones should have. For commits, [weekgrid](https://github.com/ehnruiz/weekgrid) is one Python file that draws the grid from your git history.
 - **Write the decision down before the work starts.** A stream can only carry what was written. A ticket, a rule and a review note are how your judgment gets to three in the morning.
 - **Make waiting the default.** Anything unclear queues until a person is awake. A stream that can wait is one you can leave.
 - **Read everything that lands, and slow the stream when you cannot.** Review capacity is the real limit. Set the flow to match it.
